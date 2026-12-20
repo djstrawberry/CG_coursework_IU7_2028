@@ -1,0 +1,95 @@
+\subsection{Структура программы}
+
+Класс \texttt{MainWindow} создаёт объекты команд в ответ на действия
+пользователя и передаёт их объекту \texttt{Facade}. Фасад вызывает
+у полученной команды метод \texttt{execute()}, в котором выполняется
+соответствующая операция с помощью менеджера одной из подсистем.
+Например, команда \texttt{AddCelestialBodyCommand} добавляет небесное
+тело с помощью менеджера сцены. Назначение основных компонентов
+программы приведено в таблице~\ref{tab:tech-components}.
+
+\begingroup
+\rpztableformat
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{|
+    >{\raggedright\arraybackslash}p{60mm}|
+    >{\raggedright\arraybackslash}p{\dimexpr\linewidth-60mm-4\tabcolsep-3\arrayrulewidth\relax}|}
+    \multicolumn{2}{@{}p{\linewidth}@{}}{%
+        \normalfont\normalsize\setstretch{1}\raggedright
+        \hyphenpenalty=10000\exhyphenpenalty=10000
+        \tablename~\thetable~\textendash{} Основные компоненты программы%
+        \label{tab:tech-components}%
+        \addcontentsline{lot}{table}{\protect\numberline{\thetable}Основные компоненты программы}%
+    }\\[3pt]
+    \hline
+    \multicolumn{1}{|c|}{Компонент} & \multicolumn{1}{c|}{Назначение} \\
+    \hline
+    \endfirsthead
+    \multicolumn{2}{@{}l@{}}{\normalfont\normalsize Продолжение таблицы~\thetable}\\[3pt]
+    \hline
+    \multicolumn{1}{|c|}{Компонент} & \multicolumn{1}{c|}{Назначение} \\
+    \hline
+    \endhead
+    \endfoot
+    \hline
+    \endlastfoot
+    \texttt{MainWindow} &
+        Обработка действий в элементах управления, настройка параметров
+        сцены и камер, выбор небесного тела \\
+    \hline
+    \texttt{Plane} &
+        Отображение трёхмерной сцены в области просмотра \\
+    \hline
+    \texttt{Facade} &
+        Приём и выполнение команд, переданных главным окном \\
+    \hline
+    \texttt{BaseCommand} &
+        Определение общего интерфейса выполнения команд. Конкретные
+        команды реализуют операции над подсистемами программы \\
+    \hline
+    \texttt{Scene} &
+        Хранение небесных тел и связей между ними \\
+    \hline
+    \texttt{SceneManager} &
+        Управление сценой и обновление положений небесных тел
+        при анимации \\
+    \hline
+    \texttt{CameraManager} &
+        Выбор активной камеры и обновление её положения в режиме слежения \\
+    \hline
+    \texttt{CelestialBody} &
+        Представление небесного тела и хранение ссылки на реализацию
+        его сферической сетки \\
+    \hline
+    \texttt{SphereImpl} &
+        Интерфейс доступа к вершинам и индексам граней
+        параметрической сферы и икосферы \\
+    \hline
+    \texttt{DrawManager} &
+        Управление процессом формирования кадра и взаимодействием
+        со стратегиями визуализации \\
+    \hline
+    \texttt{DrawVisitor} &
+        Обход объектов сцены и получение их геометрических данных
+        для визуализации \\
+    \hline
+    \texttt{BaseProjectionStrategy} &
+        Определение интерфейса стратегий проецирования объектов
+        сцены на плоскость изображения \\
+    \hline
+    \texttt{BaseRenderStrategy} &
+        Определение интерфейса стратегий растеризации геометрии
+        и формирования кадрового буфера \\
+    \hline
+    \texttt{QtPainter} & Вывод готового кадрового буфера в область просмотра \\
+    \hline
+    \texttt{ProjectManager} &
+        Сохранение параметров системы в формате JSON и проверка
+        данных при загрузке \\
+\end{longtable}
+\endgroup
+

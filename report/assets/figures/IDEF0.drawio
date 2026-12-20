@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="AJb2YYTGO2R153fDaTJn">
+    <mxGraphModel dx="832" dy="474" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="RscInOMfjuoW1S-t_y2s-5" edge="1" parent="1" source="RscInOMfjuoW1S-t_y2s-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="444.8976377952756" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-6" connectable="0" parent="RscInOMfjuoW1S-t_y2s-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Кадр анимации" vertex="1">
+          <mxGeometry relative="1" x="-0.2338" as="geometry">
+            <mxPoint x="11" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Генерация кадра анимации" vertex="1">
+          <mxGeometry height="110" width="180" x="300" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="А0" vertex="1">
+          <mxGeometry height="30" width="60" x="420" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-9" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="RscInOMfjuoW1S-t_y2s-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="390" y="320" as="sourcePoint" />
+            <mxPoint x="420" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-10" connectable="0" parent="RscInOMfjuoW1S-t_y2s-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Алгоритмы&amp;nbsp;&lt;div&gt;компьютерной графики&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.4911" y="-1" as="geometry">
+            <mxPoint x="71" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-11" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="160" y="410" as="sourcePoint" />
+            <mxPoint x="300" y="409.9999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-15" connectable="0" parent="RscInOMfjuoW1S-t_y2s-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Параметры&lt;div&gt;источника освещения&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.4313" y="1" as="geometry">
+            <mxPoint x="25" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-12" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="160" y="445" as="sourcePoint" />
+            <mxPoint x="300" y="444.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-16" connectable="0" parent="RscInOMfjuoW1S-t_y2s-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Параметры небесных тел" vertex="1">
+          <mxGeometry relative="1" x="-0.3527" y="-2" as="geometry">
+            <mxPoint x="21" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-13" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="160" y="480.5" as="sourcePoint" />
+            <mxPoint x="300" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RscInOMfjuoW1S-t_y2s-17" connectable="0" parent="RscInOMfjuoW1S-t_y2s-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Параметры наблюдателя" vertex="1">
+          <mxGeometry relative="1" x="-0.3974" y="2" as="geometry">
+            <mxPoint x="24" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

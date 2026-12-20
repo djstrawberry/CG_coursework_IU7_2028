@@ -1,24 +1,25 @@
-# Курсовая работа по компьютерной графике
+# Интерактивный конструктор планетных систем
 
-Интерактивный конструктор планетных систем с трёхмерной визуализацией.
+Курсовая работа по компьютерной графике, МГТУ им. Н. Э. Баумана, ИУ7.
+
+Приложение на C++20 и Qt 6 для создания, редактирования и трёхмерной визуализации планетных систем с моделированием орбитального движения и освещения.
 
 ## Структура
 
-```text
-CG_coursework_IU7_2028/
-├── program/     # Программа
-└── report/      # Исходник РПЗ, задание и иллюстрации
-```
+- `src/` — исходный код приложения и тесты (`src/tests/`).
+- `report/` — исходники РПЗ на LaTeX, иллюстрации и материалы исследования.
+- `release/main.pdf` — пояснительная записка.
+- `slides/` — презентация к защите и UML-диаграмма.
 
 ## Сборка
 
-РПЗ собирается через LaTeX Workshop: `Ctrl+Alt+B`, просмотр PDF — `Ctrl+Alt+V`.
-Результат находится в `report/build/rpz.pdf`.
+Требуются CMake ≥ 3.16, компилятор C++20 и Qt 6 (Core, Gui, Widgets, OpenGLWidgets).
 
-Для программы нужны CMake, компилятор C++20 и Qt6 с компонентами Core, Gui,
-Widgets и OpenGLWidgets. Из корня репозитория:
-
-```sh
-cmake -S program -B program/build
-cmake --build program/build
+```bash
+cmake -S src -B src/build
+cmake --build src/build
+ctest --test-dir src/build --output-on-failure
+./src/build/PlanetSystemDesigner
 ```
+
+РПЗ: XeLaTeX, Biber, класс BMSTU-IU8 и установленные шрифты Times New Roman и Courier New.

@@ -1,0 +1,15 @@
+\begingroup
+\makeatletter
+\newlength{\rpztocindent}
+\settowidth{\rpztocindent}{00}
+\setcounter{tocdepth}{3}
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{\rpztocindent}{2.5em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{2\rpztocindent}{3.5em}}
+\makeatother
+\let\rpzoriginalcontentsline\contentsline
+\renewcommand*\contentsline[4]{%
+    \rpzoriginalcontentsline{#1}{#2}{#3}{page.#3}}
+\tableofcontents
+\clearpage
+\endgroup

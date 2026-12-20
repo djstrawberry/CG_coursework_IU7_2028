@@ -1,0 +1,78 @@
+\begin{titlepage}
+    \thispagestyle{empty}
+    \setstretch{1}
+    \setlength{\parindent}{0pt}
+    \setlength{\tabcolsep}{0pt}
+    \renewcommand{\arraystretch}{1}
+    \hyphenpenalty=10000
+    \exhyphenpenalty=10000
+
+    \noindent\begin{minipage}[c][32mm][c]{27mm}
+        \centering
+        \includegraphics[width=21mm]{assets/figures/bmstu-emblem.jpg}
+    \end{minipage}%
+    \begin{minipage}[c][32mm][c]{\dimexpr\textwidth-27mm\relax}
+        \centering\bfseries\fontsize{12pt}{13.8pt}\selectfont
+        Министерство науки и высшего образования Российской Федерации\\
+        Федеральное государственное автономное образовательное учреждение\\
+        высшего образования\\
+        «Московский государственный технический университет\\
+        имени Н.Э. Баумана\\
+        (национальный исследовательский университет)»\\
+        (МГТУ им. Н.Э. Баумана)
+    \end{minipage}\par
+    \vspace{1mm}
+    \hrule height 3pt
+
+    \vspace{5mm}
+    {\fontsize{12pt}{14pt}\selectfont
+    \noindent\begin{tabular}{@{}p{27mm}p{\dimexpr\textwidth-27mm\relax}@{}}
+        ФАКУЛЬТЕТ &
+        \strut ИТШ «Высшая ИТ-школа»\par
+        \vspace{-1mm}\hrule height 0.3pt\\
+        КАФЕДРА &
+        \strut ИТ7 «Программное обеспечение ЭВМ и информационные технологии»\par
+        \vspace{-1mm}\hrule height 0.3pt
+    \end{tabular}\par}
+
+    \vspace{34mm}
+    {\centering
+    {\bfseries\fontsize{24pt}{28pt}\selectfont КУРСОВАЯ РАБОТА\par}
+    \vspace{4mm}
+    {\bfseries\itshape\fontsize{22pt}{26pt}\selectfont НА ТЕМУ:\par}
+    \vspace{8mm}
+    \newcommand{\rpztitleline}[1]{%
+        \makebox[\linewidth][c]{\strut #1}\par
+        \vspace{-1mm}\hrule height 0.3pt
+        \vspace{1mm}}
+    {\bfseries\itshape\fontsize{22pt}{26pt}\selectfont
+    \rpztitleline{Разработка интерактивного конструктора}
+    \rpztitleline{планетных систем с трёхмерной визуализацией}
+    \rpztitleline{}
+    \rpztitleline{}
+    \rpztitleline{}}}
+
+    \vspace{23mm}
+    \newcommand{\rpztitlefield}[3]{%
+        \parbox[t]{#1}{\centering
+            \makebox[\linewidth]{\strut #2}\par
+            \vspace{-0.8mm}\hrule height 0.3pt
+            \vspace{0.7mm}
+            {\fontsize{10pt}{11pt}\selectfont #3\par}}}
+    {\fontsize{12pt}{14pt}\selectfont
+    \noindent\begin{tabular}{@{}p{52mm}p{31mm}@{\hspace{5mm}}p{39mm}@{\hspace{5mm}}p{38mm}@{}}
+        Студент &
+        \rpztitlefield{31mm}{ИУ7-54Б}{(группа)} &
+        \rpztitlefield{39mm}{}{(подпись, дата)} &
+        \rpztitlefield{38mm}{А. М. Скерджева}{(И.О. Фамилия)}\\
+        \noalign{\vskip 3mm}
+        Руководитель курсовой\newline работы & &
+        \rpztitlefield{39mm}{}{(подпись, дата)} &
+        \rpztitlefield{38mm}{Д. Ю. Мальцева}{(И.О. Фамилия)}
+    \end{tabular}\par}
+
+    \vfill
+    {\centering\itshape\fontsize{14pt}{17pt}\selectfont 2026 г.\par}
+    \vspace{4mm}
+\end{titlepage}
+\setcounter{page}{4}

@@ -1,0 +1,53 @@
+\subsection{Вычислительное формирование изображения}
+\label{sec:research-results}
+
+Разрешение изображения составляло $1280\times720$ пикселей.
+Количество планет $N$ принимало значения 1, 4, 8, 16 и 24,
+а детализация сетки по долготе и полярному углу ---
+$16\times8$, $32\times16$, $64\times32$ и $128\times64$.
+Положение камеры, радиусы тел, материалы и освещение
+сохранены одинаковыми для всех вариантов.
+
+Время формирования изображения определялось по длительности вызова \texttt{DrawManager::draw()} с использованием \texttt{std::chrono::steady\_clock}. Измеряемый интервал включал подготовку средств визуализации,
+обход объектов сцены, обработку геометрии, растеризацию
+и расчёт освещения.
+
+Для исключения затрат, связанных с отображением изображения
+в пользовательском интерфейсе, сформированное изображение
+в ходе эксперимента на экран не выводилось. Геометрические
+модели создавались до начала измерений, положения тел
+оставались неизменными, отображение орбит было отключено.
+
+Для каждой конфигурации проведено три серии по 50 измерений. Средние значения рассчитаны по 150 кадрам и представлены в таблице~\ref{tab:research-mean}.
+
+\begin{table}[H]
+    \centering
+    \rpztableformat
+    \caption{Среднее время формирования изображения, мс}
+    \label{tab:research-mean}
+    \begin{tabular}{|P{\dimexpr.20\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr.20\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr.20\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr.20\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|P{\dimexpr.20\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+    \hline
+    \centering $N$ & \centering $16\times8$ & \centering $32\times16$ & \centering $64\times32$ & \centering\arraybackslash $128\times64$ \\
+    \hline
+    \centering 1 & \centering 20,90 & \centering 21,42 & \centering 21,73 & \centering\arraybackslash 21,99 \\
+    \hline
+    \centering 4 & \centering 22,09 & \centering 21,88 & \centering 22,74 & \centering\arraybackslash 27,81 \\
+    \hline
+    \centering 8 & \centering 22,89 & \centering 23,34 & \centering 25,45 & \centering\arraybackslash 35,79 \\
+    \hline
+    \centering 16 & \centering 24,75 & \centering 23,46 & \centering 31,96 & \centering\arraybackslash 49,45 \\
+    \hline
+    \centering 24 & \centering 26,49 & \centering 28,20 & \centering 36,57 & \centering\arraybackslash 67,46 \\
+    \hline
+    \end{tabular}
+\end{table}
+
+На рисунке~\ref{fig:research-mean} показана зависимость времени от числа планет.
+
+\begin{figure}[H]
+    \centering
+    \input{assets/figures/research/mean-time}
+    \caption{Время формирования изображения}
+    \label{fig:research-mean}
+\end{figure}
+

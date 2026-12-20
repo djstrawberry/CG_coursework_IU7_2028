@@ -1,0 +1,54 @@
+% Original oblique projection of Rz(Omega) Rx(iota) Rz(omega).
+% Omega=25 deg, iota=42 deg, omega=32 deg; a=3, e=0.35.
+\begin{tikzpicture}[x={(1.05cm,-.23cm)},y={(-.5cm,.65cm)},z={(0cm,1cm)},
+    >=Stealth,font=\small,line cap=round,line join=round]
+    \pgfmathsetmacro{\co}{cos(25)}
+    \pgfmathsetmacro{\so}{sin(25)}
+    \pgfmathsetmacro{\ci}{cos(42)}
+    \pgfmathsetmacro{\si}{sin(42)}
+    \pgfmathsetmacro{\cw}{cos(48)}
+    \pgfmathsetmacro{\sw}{sin(48)}
+    % N and V span the orbital plane; N points to the ascending node.
+    \tikzset{declare function={
+        ux(\t)=\co*cos(\t)-\so*\ci*sin(\t);
+        uy(\t)=\so*cos(\t)+\co*\ci*sin(\t);
+        uz(\t)=\si*sin(\t);
+        rr(\t)=3*(1-.35*.35)/(1+.35*cos(\t-32));}}
+    \filldraw[fill=black!3,draw=black!35]
+        (-3.5,-3.5,0) -- (3.5,-3.5,0) -- (3.5,3.5,0) -- (-3.5,3.5,0) -- cycle;
+    \node at (-2.2,-3.1,0) {плоскость $Oxy$};
+    \draw[->] (0,0,0) -- (4.2,0,0) node[right] {$x$};
+    \draw[->] (0,0,0) -- (0,4.4,0) node[above right] {$y$};
+    \draw[->] (0,0,0) -- (0,0,3.7) node[above] {$z$};
+    \draw[dash dot] ({-3.8*\co},{-3.8*\so},0) -- ({4.2*\co},{4.2*\so},0);
+    % Dashed lower half lies below the reference plane, solid upper half above it.
+    \draw[thick,dashed,domain=180:360,samples=85,variable=\t]
+        plot ({rr(\t)*ux(\t)},{rr(\t)*uy(\t)},{rr(\t)*uz(\t)});
+    \draw[thick,domain=0:180,samples=85,variable=\t]
+        plot ({rr(\t)*ux(\t)},{rr(\t)*uy(\t)},{rr(\t)*uz(\t)});
+    \draw[->,thick,domain=0:14,samples=15,variable=\t]
+        plot ({rr(\t)*ux(\t)},{rr(\t)*uy(\t)},{rr(\t)*uz(\t)});
+    \fill ({rr(0)*ux(0)},{rr(0)*uy(0)},0) circle[radius=1.7pt];
+    \node[right,xshift=24pt,yshift=8pt,align=left,fill=white,inner sep=2pt]
+        at ({rr(0)*ux(0)},{rr(0)*uy(0)},0)
+        {восходящий\\узел};
+    \draw[->] (0,0,0) -- ({2.65*ux(32)},{2.65*uy(32)},{2.65*uz(32)})
+        node[above right] {$x'$};
+    \fill ({1.95*ux(32)},{1.95*uy(32)},{1.95*uz(32)}) circle[radius=1.7pt];
+    \node[right,xshift=6pt] at ({1.95*ux(32)},{1.95*uy(32)},{1.95*uz(32)}) {перицентр};
+    \draw[->,domain=0:25,samples=25,variable=\t]
+        plot ({1.25*cos(\t)},{1.25*sin(\t)},0);
+    \node[below] at (1.1,.15,0) {$\Omega_i$};
+    \draw[->,domain=0:32,samples=25,variable=\t]
+        plot ({1.55*ux(\t)},{1.55*uy(\t)},{1.55*uz(\t)});
+    \node[right] at ({1.8*ux(18)},{1.8*uy(18)},{1.8*uz(18)}) {$\omega_i$};
+    % The inclination arc is perpendicular to the line of nodes.
+    \draw[thin,dotted] (0,0,0) -- ({-2.6*\so},{2.6*\co},0);
+    \draw[thin,dotted] (0,0,0) -- ({2.6*ux(90)},{2.6*uy(90)},{2.6*uz(90)});
+    \draw[->,domain=0:42,samples=25,variable=\t]
+        plot ({-2.3*\so*cos(\t)},{2.3*\co*cos(\t)},{2.3*sin(\t)});
+    \node[left,xshift=-10pt,yshift=10pt,fill=white,inner sep=1pt]
+        at ({-2.5*\so*cos(22)},{2.5*\co*cos(22)},{2.5*sin(22)}) {$\iota_i$};
+    \filldraw[fill=white,thick] (0,0,0) circle[radius=3pt];
+    \node[below left] at (0,0,0) {$O$};
+\end{tikzpicture}

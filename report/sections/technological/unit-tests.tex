@@ -1,0 +1,49 @@
+\subsection{Модульное тестирование}
+
+Для автоматического запуска проверок используется CTest.
+В нём зарегистрирован тест, запускающий программу
+\texttt{PlanetSystemChecks}. В программе реализованы две группы
+проверок: \texttt{checkOrbits}, предназначенная для проверки
+орбитальной модели, и \texttt{checkGeometry}, предназначенная
+для проверки геометрии. Проверки вызывают методы соответствующих
+классов программы и сопоставляют полученные результаты
+с ожидаемыми. Для сравнения вещественных величин используется
+абсолютная погрешность с заданным допуском.
+
+В листинге~\ref{lst:tech-test-kepler} приведён тест численного решения уравнения Кеплера
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=rpz,caption={Проверка решения уравнения Кеплера},label={lst:tech-test-kepler}]
+OrbitParameters orbit;
+orbit.semiMajorAxis = 12;
+for (double eccentricity : {0.0, 0.2, 0.8, 0.95, 0.9999}) {
+    orbit.eccentricity = eccentricity;
+    for (int step = -100; step <= 100; ++step) {
+        orbit.meanAnomaly = step * 0.1;
+        const double anomaly = orbit.eccentricAnomaly();
+        close(anomaly - eccentricity * std::sin(anomaly),
+              OrbitParameters::wrap(orbit.meanAnomaly),
+              1e-11, "Kepler equation residual");
+    }
+}
+\end{lstlisting}
+\end{minipage}
+
+
+В листинге~\ref{lst:tech-test-geometry} приведён тест геометрии
+параметрической сферы.
+
+\begin{lstlisting}[style=rpz,caption={Проверка геометрии параметрической сферы},label={lst:tech-test-geometry}]
+ParametricSphereImpl sphere(3, Point(2, 4, 6), 24, 16);
+require(sphere.getVertices().size() == 425,
+        "Parametric sphere vertex count");
+require(sphere.getEdges().size() == 768,
+        "Parametric sphere edge count");
+for (const auto& vertex : sphere.getVertices())
+    close((vertex.getPosition() - sphere.getCenter()).length(),
+          3, 1e-10, "Parametric sphere radius");
+\end{lstlisting}
+
+При запуске программы \texttt{PlanetSystemChecks} все
+предусмотренные проверки орбитальной модели и геометрии
+завершились успешно.

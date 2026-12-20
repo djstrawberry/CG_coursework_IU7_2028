@@ -1,0 +1,73 @@
+\begin{tikzpicture}[x=1mm,y=.75mm,font=\normalfont\fontsize{12}{14}\selectfont]
+\path[use as bounding box] (0,-11) rectangle (165,80);
+\definecolor{series0}{HTML}{0072B2}
+\definecolor{series1}{HTML}{D55E00}
+\definecolor{series2}{HTML}{008060}
+\definecolor{series3}{HTML}{AA4499}
+\draw[gray!25,line width=.3pt] (16,10.000) -- (160,10.000);
+\node[anchor=east,inner sep=2pt] at (15,10.000) {0};
+\draw[gray!25,line width=.3pt] (16,18.286) -- (160,18.286);
+\node[anchor=east,inner sep=2pt] at (15,18.286) {10};
+\draw[gray!25,line width=.3pt] (16,26.571) -- (160,26.571);
+\node[anchor=east,inner sep=2pt] at (15,26.571) {20};
+\draw[gray!25,line width=.3pt] (16,34.857) -- (160,34.857);
+\node[anchor=east,inner sep=2pt] at (15,34.857) {30};
+\draw[gray!25,line width=.3pt] (16,43.143) -- (160,43.143);
+\node[anchor=east,inner sep=2pt] at (15,43.143) {40};
+\draw[gray!25,line width=.3pt] (16,51.429) -- (160,51.429);
+\node[anchor=east,inner sep=2pt] at (15,51.429) {50};
+\draw[gray!25,line width=.3pt] (16,59.714) -- (160,59.714);
+\node[anchor=east,inner sep=2pt] at (15,59.714) {60};
+\draw[gray!25,line width=.3pt] (16,68.000) -- (160,68.000);
+\node[anchor=east,inner sep=2pt] at (15,68.000) {70};
+\draw[black!60,line width=.5pt] (22.000,10) -- (22.000,8.8);
+\node[anchor=north,inner sep=2pt] at (22.000,9) {1};
+\draw[black!60,line width=.5pt] (40.000,10) -- (40.000,8.8);
+\node[anchor=north,inner sep=2pt] at (40.000,9) {4};
+\draw[black!60,line width=.5pt] (64.000,10) -- (64.000,8.8);
+\node[anchor=north,inner sep=2pt] at (64.000,9) {8};
+\draw[black!60,line width=.5pt] (112.000,10) -- (112.000,8.8);
+\node[anchor=north,inner sep=2pt] at (112.000,9) {16};
+\draw[black!60,line width=.5pt] (160.000,10) -- (160.000,8.8);
+\node[anchor=north,inner sep=2pt] at (160.000,9) {24};
+\draw[black!70,line width=.6pt] (16,68) -- (16,10) -- (160,10);
+\node[anchor=west,inner sep=0pt] at (16,77) {Среднее время, мс};
+\node[anchor=north,inner sep=0pt] at (88,-2) {Количество планет, $N$};
+\draw[line width=1.3pt,draw=series0,solid] (22.000,27.321) -- (40.000,28.301) -- (64.000,28.966) -- (112.000,30.505) -- (160.000,31.952);
+\filldraw[fill=white,draw=series0,line width=.85pt] (22.000,27.321) circle (1.05);
+\filldraw[fill=white,draw=series0,line width=.85pt] (40.000,28.301) circle (1.05);
+\filldraw[fill=white,draw=series0,line width=.85pt] (64.000,28.966) circle (1.05);
+\filldraw[fill=white,draw=series0,line width=.85pt] (112.000,30.505) circle (1.05);
+\filldraw[fill=white,draw=series0,line width=.85pt] (160.000,31.952) circle (1.05);
+\draw[line width=1.3pt,draw=series1,dash pattern=on 6pt off 2.5pt] (22.000,27.747) -- (40.000,28.126) -- (64.000,29.343) -- (112.000,29.441) -- (160.000,33.369);
+\filldraw[fill=white,draw=series1,line width=.85pt] (20.950,26.697) rectangle (23.050,28.797);
+\filldraw[fill=white,draw=series1,line width=.85pt] (38.950,27.076) rectangle (41.050,29.176);
+\filldraw[fill=white,draw=series1,line width=.85pt] (62.950,28.293) rectangle (65.050,30.393);
+\filldraw[fill=white,draw=series1,line width=.85pt] (110.950,28.391) rectangle (113.050,30.491);
+\filldraw[fill=white,draw=series1,line width=.85pt] (158.950,32.319) rectangle (161.050,34.419);
+\draw[line width=1.3pt,draw=series2,dash pattern=on 2pt off 2pt] (22.000,28.006) -- (40.000,28.845) -- (64.000,31.083) -- (112.000,36.483) -- (160.000,40.298);
+\filldraw[fill=white,draw=series2,line width=.85pt] (22.000,29.206) -- (20.850,27.106) -- (23.150,27.106) -- cycle;
+\filldraw[fill=white,draw=series2,line width=.85pt] (40.000,30.045) -- (38.850,27.945) -- (41.150,27.945) -- cycle;
+\filldraw[fill=white,draw=series2,line width=.85pt] (64.000,32.283) -- (62.850,30.183) -- (65.150,30.183) -- cycle;
+\filldraw[fill=white,draw=series2,line width=.85pt] (112.000,37.683) -- (110.850,35.583) -- (113.150,35.583) -- cycle;
+\filldraw[fill=white,draw=series2,line width=.85pt] (160.000,41.498) -- (158.850,39.398) -- (161.150,39.398) -- cycle;
+\draw[line width=1.3pt,draw=series3,dash pattern=on 6pt off 2pt on 1pt off 2pt] (22.000,28.219) -- (40.000,33.043) -- (64.000,39.656) -- (112.000,50.969) -- (160.000,65.898);
+\filldraw[fill=white,draw=series3,line width=.85pt] (22.000,29.419) -- (23.200,28.219) -- (22.000,27.019) -- (20.800,28.219) -- cycle;
+\filldraw[fill=white,draw=series3,line width=.85pt] (40.000,34.243) -- (41.200,33.043) -- (40.000,31.843) -- (38.800,33.043) -- cycle;
+\filldraw[fill=white,draw=series3,line width=.85pt] (64.000,40.856) -- (65.200,39.656) -- (64.000,38.456) -- (62.800,39.656) -- cycle;
+\filldraw[fill=white,draw=series3,line width=.85pt] (112.000,52.169) -- (113.200,50.969) -- (112.000,49.769) -- (110.800,50.969) -- cycle;
+\filldraw[fill=white,draw=series3,line width=.85pt] (160.000,67.098) -- (161.200,65.898) -- (160.000,64.698) -- (158.800,65.898) -- cycle;
+\fill[white] (20,41) rectangle (68,67);
+\draw[line width=1.3pt,draw=series0,solid] (23,62.5) -- (36,62.5);
+\filldraw[fill=white,draw=series0,line width=.85pt] (29.500,62.500) circle (1.05);
+\node[anchor=west,inner sep=0pt] at (40,62.5) {$ 16\times8 $};
+\draw[line width=1.3pt,draw=series1,dash pattern=on 6pt off 2.5pt] (23,56.5) -- (36,56.5);
+\filldraw[fill=white,draw=series1,line width=.85pt] (28.450,55.450) rectangle (30.550,57.550);
+\node[anchor=west,inner sep=0pt] at (40,56.5) {$ 32\times16 $};
+\draw[line width=1.3pt,draw=series2,dash pattern=on 2pt off 2pt] (23,50.5) -- (36,50.5);
+\filldraw[fill=white,draw=series2,line width=.85pt] (29.500,51.700) -- (28.350,49.600) -- (30.650,49.600) -- cycle;
+\node[anchor=west,inner sep=0pt] at (40,50.5) {$ 64\times32 $};
+\draw[line width=1.3pt,draw=series3,dash pattern=on 6pt off 2pt on 1pt off 2pt] (23,44.5) -- (36,44.5);
+\filldraw[fill=white,draw=series3,line width=.85pt] (29.500,45.700) -- (30.700,44.500) -- (29.500,43.300) -- (28.300,44.500) -- cycle;
+\node[anchor=west,inner sep=0pt] at (40,44.5) {$ 128\times64 $};
+\end{tikzpicture}

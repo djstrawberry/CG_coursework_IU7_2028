@@ -1,0 +1,158 @@
+\ProvidesPackage{styles/rpz}[2026/11/16 RPZ formatting]
+
+\KOMAoptions{fontsize=14pt}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\IfFileExists{.fonts/cour.ttf}{%
+    \setmonofont{cour.ttf}[Path=.fonts/,BoldFont=courbd.ttf,
+        ItalicFont=couri.ttf,BoldItalicFont=courbi.ttf]%
+}{%
+    \setmonofont{Courier New}%
+}
+\usepackage{amsmath,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\DeclareCaptionFont{nohyphen}{\hyphenpenalty=10000\exhyphenpenalty=10000}
+\captionsetup[figure]{width=\linewidth,margin=0pt,
+    font={normalsize,rm,md,up,stretch=1,nohyphen},
+    justification=centering,singlelinecheck=false}
+\captionsetup[lstlisting]{justification=raggedright,singlelinecheck=false,
+    margin=0pt,font={normalsize,rm,md,up,stretch=1,nohyphen}}
+
+\lstdefinestyle{rpz}{
+    language=C++,
+    basicstyle=\ttfamily\linespread{1}\fontsize{12}{14}\selectfont,
+    keywordstyle=\color{black},
+    commentstyle=\color{black},
+    stringstyle=\color{black},
+    columns=fullflexible,
+    keepspaces=true,
+    breaklines=true,
+    breakatwhitespace=true,
+    breakindent=1em,
+    showstringspaces=false,
+    captionpos=t,
+    frame=single,
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    framesep=3pt,
+    framerule=0.4pt,
+}
+
+\geometry{a4paper,left=30mm,right=15mm,top=20mm,bottom=20mm,footskip=10mm}
+% The established title-page form is preserved independently of the body margins.
+\BeforeBeginEnvironment{titlepage}{%
+    \newgeometry{left=30mm,right=10mm,top=20mm,bottom=20mm,footskip=10mm}%
+}
+\AfterEndEnvironment{titlepage}{\restoregeometry}
+\onehalfspacing
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.25cm}
+\setlist[itemize]{label=\textendash,labelindent=\parindent,labelwidth=0.5em,
+  labelsep=0.5em,leftmargin=!,topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=500
+
+\newlength{\rpzheadinggap}
+\setlength{\rpzheadinggap}{10mm}
+\numberwithin{equation}{section}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+
+\DefineBibliographyStrings{russian}{urlseen={дата обращения:}}
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibparsep}{0pt}
+\DeclareFieldFormat{rpzpurpose}{\mkbibemph{#1}}
+\letbibmacro{rpz:begentry}{begentry}
+\renewbibmacro*{begentry}{%
+  \usebibmacro{rpz:begentry}%
+  \ifboolexpr{test {\ifnameundef{author}} or test {\ifkeyword{purpose-prefix}}}{%
+    \iffieldundef{titleaddon}{}{%
+      \printfield[rpzpurpose]{titleaddon}%
+      \printtext{\addspace\textendash\space}\nopunct
+      \clearfield{titleaddon}%
+    }%
+  }{}%
+}
+\defbibenvironment{bibliography}
+  {\list{}
+    {\setlength{\leftmargin}{0pt}
+     \setlength{\itemindent}{\parindent}
+     \setlength{\itemsep}{\bibitemsep}
+     \setlength{\parsep}{\bibparsep}}}
+  {\endlist}
+  {\endgraf\item\printtext[labelnumberwidth]
+    {\printfield{labelprefix}\printfield{labelnumber}}\addspace}
+
+\titleformat{\structure}[block]
+  {\normalfont\bfseries\fontsize{16pt}{24pt}\selectfont\centering
+   \hyphenpenalty=10000\exhyphenpenalty=10000}{}{0pt}{}
+\titlespacing{\structure}{0pt}{0pt}{\rpzheadinggap}
+\titleformat{\section}[block]
+  {\normalfont\bfseries\fontsize{16pt}{24pt}\selectfont
+   \hyphenpenalty=10000\exhyphenpenalty=10000}{\thesection}{1em}{}
+\titlespacing{\section}{1.25cm}{0pt}{\rpzheadinggap}
+\titleformat{\subsection}[block]
+  {\normalfont\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesubsection}{1em}{}
+\titlespacing{\subsection}{1.25cm}{\rpzheadinggap}{\rpzheadinggap}
+\titleformat{\subsubsection}[block]
+  {\normalfont\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesubsubsection}{1em}{}
+\titlespacing{\subsubsection}{1.25cm}{\rpzheadinggap}{\rpzheadinggap}
+
+
+% Comparison tables: shared typography, caption and continuation headings.
+\DeclareCaptionLabelSeparator{rpzdash}{\space\textendash\space}
+\captionsetup[table]{position=top,format=plain,labelsep=rpzdash,
+    justification=raggedright,singlelinecheck=false,margin=0pt,
+    font={normalsize,rm,md,up,stretch=1,nohyphen}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% GOST 7.32: single-spaced tables; local guide: at least 8 mm per row.
+\newcommand{\rpztableformat}{%
+    \small\setstretch{1}%
+    \setlength{\parindent}{0pt}%
+    \renewcommand{\arraystretch}{1}%
+    \setlength{\extrarowheight}{\dimexpr8mm-\ht\strutbox-\dp\strutbox\relax}%
+}
+\newenvironment{rpzcomparison}[4]{%
+    \begingroup
+    \rpztableformat
+    \setlength{\parskip}{0pt}
+    \setlength{\LTleft}{0pt}
+    \setlength{\LTright}{0pt}
+    \setlength{\LTpre}{\baselineskip}
+    \setlength{\LTpost}{\baselineskip}
+    \setlength{\LTcapwidth}{\linewidth}
+    \begin{longtable}{#1}
+    \multicolumn{\the\LT@cols}{@{}p{\linewidth}@{}}{%
+        \normalfont\normalsize\setstretch{1}\raggedright
+        \hyphenpenalty=10000\exhyphenpenalty=10000
+        \tablename~\thetable~\textendash{} #2%
+        \label{#3}%
+        \addcontentsline{lot}{table}{\protect\numberline{\thetable}#2}%
+    }\\[3pt]
+    \hline
+    #4\\
+    \hline
+    \endfirsthead
+    \multicolumn{\the\LT@cols}{@{}l@{}}{%
+        \normalfont\normalsize Продолжение таблицы~\thetable}\\[3pt]
+    \hline
+    #4\\
+    \hline
+    \endhead
+    \endfoot
+    \endlastfoot
+}{%
+    \end{longtable}
+    \endgroup
+}

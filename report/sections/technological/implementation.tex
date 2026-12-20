@@ -1,0 +1,93 @@
+\par\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parindent}{1.25cm}
+\subsection{Примеры реализации алгоритмов}
+
+В листинге~\ref{lst:tech-kepler} приведена реализация метода Ньютона для решения
+уравнения Кеплера. Для повышения устойчивости вычислений
+каждое новое приближение проверяется на принадлежность
+текущему интервалу. Если оно выходит за его границы,
+вместо него используется середина интервала.
+
+\begin{lstlisting}[style=rpz,caption={Вычисление эксцентрической аномалии},label={lst:tech-kepler}]
+double eccentricAnomaly() const {
+    const double mean = wrap(meanAnomaly);
+    double lower = -std::numbers::pi;
+    double upper = std::numbers::pi;
+    double estimate = eccentricity < 0.8
+        ? mean : std::copysign(std::numbers::pi, mean);
+    for (int iteration = 0; iteration < 80; ++iteration) {
+        const double residual =
+            estimate - eccentricity * std::sin(estimate) - mean;
+        if (std::abs(residual) < 1e-13) break;
+        if (residual > 0.0) upper = estimate;
+        else lower = estimate;
+        const double next = estimate
+            - residual / (1.0 - eccentricity * std::cos(estimate));
+        estimate = next > lower && next < upper
+            ? next : (lower + upper) * 0.5;
+    }
+    return estimate;
+}
+\end{lstlisting}
+\end{minipage}
+
+\par\addvspace{\baselineskip}\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parindent}{1.25cm}
+В листинге~\ref{lst:tech-sphere} приведён фрагмент построения вершин
+параметрической сферы. Два вложенных цикла перебирают
+значения полярного и азимутального углов, по которым
+вычисляются координаты вершин. Полученные вершины
+с учётом положения центра добавляются в массив.
+
+\begin{lstlisting}[style=rpz,caption={Построение вершин параметрической сферы},label={lst:tech-sphere}]
+for (size_t t = 0; t <= m_stacks; ++t) {
+    double phi = M_PI * double(t) / double(m_stacks);
+    double sinPhi = std::sin(phi);
+    double cosPhi = std::cos(phi);
+
+    for (size_t s = 0; s <= m_slices; ++s) {
+        double theta = 2.0 * M_PI * double(s) / double(m_slices);
+        double sinTheta = std::sin(theta);
+        double cosTheta = std::cos(theta);
+
+        double x = m_radius * sinTheta * sinPhi;
+        double y = m_radius * cosPhi;
+        double z = m_radius * cosTheta * sinPhi;
+
+        m_vertices.emplace_back(
+            m_center.getX() + x, m_center.getY() + y, m_center.getZ() + z);
+    }
+}
+\end{lstlisting}
+\end{minipage}
+
+\par\addvspace{\baselineskip}\noindent
+\begin{minipage}{\linewidth}
+\setlength{\parindent}{1.25cm}
+В листинге~\ref{lst:tech-depth} приведён фрагмент растеризации треугольника.
+После проверки принадлежности пикселя треугольнику и прохождения
+проверки глубины вычисляются координаты точки в системе
+координат сцены. По ним определяется цвет пикселя, после чего
+обновляются буферы кадра.
+
+\begin{lstlisting}[style=rpz,caption={Проверка глубины и обновление буферов кадра},label={lst:tech-depth}]
+if (first < -1e-9 || second < -1e-9 || third < -1e-9) continue;
+first /= triangle[0].depth;
+second /= triangle[1].depth;
+third /= triangle[2].depth;
+const double inverseDepth = first + second + third;
+if (inverseDepth <= 0.0) continue;
+const double depth = 1.0 / inverseDepth;
+const size_t offset = size_t(y) * m_width + size_t(x);
+if (depth >= m_depth[offset]) continue;
+const Point world = (triangle[0].world * first
+    + triangle[1].world * second + triangle[2].world * third) * depth;
+m_depth[offset] = depth;
+m_pixels[offset] = shade(sphere, world, camera);
+m_selection[offset] = sphere.isSelected();
+m_emission[offset] = sphere.getMaterial().isStar() ? m_pixels[offset] : 0;
+\end{lstlisting}
+\end{minipage}
+\par

@@ -1,0 +1,22 @@
+% Original vector construction; scientific basis and provenance: SOURCES.md.
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Stealth,
+    font=\small,line cap=round,line join=round]
+    % a=3.6, e=0.5, b=a*sqrt(1-e^2); the star is at the right focus.
+    \draw[thick] (-1.8,0) ellipse[x radius=3.6,y radius=3.11769];
+    \draw[->,thin] (-5.7,0) -- (2.5,0) node[right] {$x'$};
+    \draw[->,thin] (0,-3.4) -- (0,3.6) node[above] {$y'$};
+    \draw[dashed,thin] (-1.8,-3.35) -- (-1.8,3.35);
+    \fill (-1.8,0) circle[radius=1.5pt] node[below left] {$C$};
+    \filldraw[fill=white,thick] (0,0) circle[radius=3pt];
+    \node[above right] at (0,0) {$O$};
+    \node[above right] at (0,-.55) {звезда};
+    \fill (1.8,0) circle[radius=1.5pt];
+    \node[above right] at (1.8,.15) {перицентр};
+    \draw[<->] (-1.8,.65) -- (1.8,.65)
+        node[midway,above,fill=white,inner sep=2pt] {$a_i$};
+    \draw[<->] (-1.8,-.8) -- (0,-.8)
+        node[midway,below,fill=white,inner sep=2pt] {$a_i e_i$};
+    \draw[<->] (-1.8,0) -- (-1.8,3.11769)
+        node[midway,left,fill=white,inner sep=2pt] {$b_i$};
+    \node at (-1.8,-3.85) {$b_i=a_i\sqrt{1-e_i^2}$};
+\end{tikzpicture}

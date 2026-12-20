@@ -1,0 +1,26 @@
+% E is measured at the ellipse centre C, not at the focus O.
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=Stealth,
+    font=\small,line cap=round,line join=round]
+    % a=3, e=0.6, b=2.4, E=40 degrees; all points calculated parametrically.
+    \draw[dashed] (-1.8,0) circle[radius=3];
+    \draw[thick] (-1.8,0) ellipse[x radius=3,y radius=2.4];
+    \draw[->,thin] (-5.1,0) -- (1.9,0) node[right] {$x'$};
+    \draw[->,thin] (0,-2.65) -- (0,3.5) node[above] {$y'$};
+    \coordinate (C) at (-1.8,0);
+    \coordinate (H) at (.49813,0);
+    \coordinate (Q) at (.49813,1.92836);
+    \coordinate (P) at (.49813,1.54269);
+    \draw[thin] (C) -- (Q);
+    \draw[dashed] (H) -- (Q);
+    \draw[->] (-1.12,0) arc[start angle=0,end angle=40,radius=.68];
+    \node at (-.77,.33) {$E_i(t)$};
+    \fill (C) circle[radius=1.5pt] node[below] {$C$};
+    \filldraw[fill=white,thick] (0,0) circle[radius=3pt]
+        node[below right] {$O$};
+    \fill (Q) circle[radius=1.8pt] node[above right,xshift=3pt] {$Q$};
+    \fill (P) circle[radius=2pt];
+    \draw (P) -- (1.05,1.2) node[right] {$P\bigl(x'_i(t),y'_i(t)\bigr)$};
+    \node[align=center] at (-3.5,3.45) {вспомогательная\\окружность};
+    \draw[thin] (-3.2,3.05) -- (-3.15,2.68);
+    \node at (-1.5,-3.55) {$CQ=a_i,\qquad CO=a_i e_i$};
+\end{tikzpicture}

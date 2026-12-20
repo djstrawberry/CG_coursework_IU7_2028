@@ -1,0 +1,141 @@
+\subsection{Функциональное тестирование}
+
+Функциональное тестирование заключается в визуальном сравнении
+полученных изображений с ожидаемыми результатами.
+
+Тестовые случаи выбраны методом классов эквивалентности
+по составу планетной системы, параметрам орбит, взаимному
+перекрытию тел, параметрам освещения и положению камеры.
+
+В таблице~\ref{tab:tech-functional-tests} приведены тестовые случаи и ожидаемые результаты.
+
+\begin{rpzcomparison}
+    {|P{0.6cm}|P{6.5cm}|P{\dimexpr\linewidth-7.1cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+    {Тестовые случаи визуальной проверки}
+    {tab:tech-functional-tests}
+    {\centering № & \centering Тестовый случай & \centering\arraybackslash Ожидаемый результат}
+    1 & Система без планет & Отображается только центральная звезда \\
+    \hline
+    2 & Одна планета на круговой орбите, вид
+            перпендикулярно плоскости орбиты &  Отображаются планета и круговая орбита
+            с центром в звезде \\
+    \hline
+    3 & Несколько планет на эллиптических орбитах & Отображаются планеты и эллиптические орбиты,
+            имеющие общий фокус в центре звезды \\
+    \hline
+    4 & Планеты на орбитах с нулевым и ненулевым
+            наклонением & Орбиты располагаются в соответствии
+            с заданными углами наклонения \\
+    \hline
+    5 & Планета со спутником & Спутник и его орбита отображаются вокруг
+            родительской планеты \\
+    \hline
+    6 & Частичное перекрытие проекций тел & Ближнее к камере тело скрывает часть дальнего \\
+    \hline
+    7 & Полное перекрытие проекций тел & Дальнее от камеры тело полностью скрыто ближним \\
+    \hline
+    8 & Нулевая интенсивность источника света & Поверхность планеты освещена только фоновым светом \\
+    \hline
+    9 & Положительная интенсивность белого источника света & На поверхности планеты различимы освещённая
+            и теневая стороны \\
+    \hline
+    10 & Изменение цвета источника света & Изменяется оттенок освещённой стороны планеты \\
+    \hline
+    11 & Изменение положения камеры & Изменяется ракурс изображения планетной системы,
+            взаимное расположение небесных тел сохраняется \\
+    \hline
+\end{rpzcomparison}
+
+\newcommand{\rpztestscreenshot}[1]{%
+    \IfFileExists{assets/figures/functional-tests/#1}{%
+        \includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{assets/figures/functional-tests/#1}%
+    }{%
+        \fbox{\parbox[c][0.27\textheight][c]{0.94\linewidth}{\centering
+            Результат визуализации не представлен}}%
+    }%
+}
+
+На рисунке~\ref{fig:tech-startup} представлено начальное состояние системы,
+на рисунке~\ref{fig:tech-circular} --- система после добавления планеты
+с круговой орбитой.
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{startup.png}
+    \caption{Начальное состояние планетной системы}
+    \label{fig:tech-startup}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{circular_orbit.png}
+    \caption{Планетная система с одной планетой на круговой орбите}
+    \label{fig:tech-circular}
+\end{figure}
+
+На рисунках~\ref{fig:tech-elliptical} и~\ref{fig:tech-camera} представлена планетная система
+с эллиптическими орбитами различного наклонения
+и планетой со спутником. Изображения получены
+при различных положениях камеры.
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{elliptical_system.png}
+    \caption{Эллиптические орбиты планет и орбита спутника}
+    \label{fig:tech-elliptical}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{camera_oblique.png}
+    \caption{Планетная система при наклонном ракурсе}
+    \label{fig:tech-camera}
+\end{figure}
+
+На рисунках~\ref{fig:tech-overlap-partial} и~\ref{fig:tech-overlap-full} представлены результаты проверки
+алгоритма Z-буфера при частичном и полном перекрытии
+проекций небесных тел.
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{overlap_partial.png}
+    \caption{Частичное перекрытие планет}
+    \label{fig:tech-overlap-partial}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{overlap_full.png}
+    \caption{Полное перекрытие дальней планеты}
+    \label{fig:tech-overlap-full}
+\end{figure}
+
+На рисунках~\ref{fig:tech-light-zero}, \ref{fig:tech-light-white}
+и~\ref{fig:tech-light-color} представлены результаты визуализации
+при изменении интенсивности и цвета источника света.
+Положения небесных тел и камеры, а также параметры материалов
+остаются неизменными.
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{light_zero.png}
+    \caption{Нулевая интенсивность источника света}
+    \label{fig:tech-light-zero}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{light_white.png}
+    \caption{Освещение белым источником света}
+    \label{fig:tech-light-white}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \rpztestscreenshot{light_color.png}
+    \caption{Освещение цветным источником света}
+    \label{fig:tech-light-color}
+\end{figure}
+
+Результаты функционального тестирования соответствуют
+ожидаемым результатам во всех рассмотренных тестовых случаях.

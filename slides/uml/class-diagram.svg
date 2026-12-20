@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350">
+<rect width="2400" height="1350" fill="white"/>
+<text x="65" y="65" font-family="Liberation Serif,Times New Roman,serif" font-size="43" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">Диаграмма классов программного обеспечения</text>
+<text x="65" y="108" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Интерактивный конструктор планетных систем</text>
+<rect x="45" y="142" width="640" height="1060" fill="#ffffff"/>
+<text x="67" y="180" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">УПРАВЛЕНИЕ</text>
+<rect x="725" y="142" width="965" height="1060" fill="#ffffff"/>
+<text x="747" y="180" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">ОБЪЕКТЫ СЦЕНЫ</text>
+<rect x="1730" y="142" width="625" height="1060" fill="#ffffff"/>
+<text x="1752" y="180" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="bold" font-style="normal" text-anchor="start">ВИЗУАЛИЗАЦИЯ</text>
+<rect x="70" y="220" width="275" height="140" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="71" y="221" width="273" height="55" fill="#ffffff"/>
+<path d="M70,276 H345" stroke="#000000" stroke-width="2"/>
+<text x="207.5" y="256" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">MainWindow</text>
+<text x="85" y="305" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ saveProject(path)</text>
+<text x="85" y="336" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ loadProject(path)</text>
+<rect x="70" y="435" width="275" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="71" y="436" width="273" height="55" fill="#ffffff"/>
+<path d="M70,491 H345" stroke="#000000" stroke-width="2"/>
+<text x="207.5" y="471" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">Facade</text>
+<text x="85" y="520" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ execute(command)</text>
+<rect x="385" y="435" width="275" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="386" y="436" width="273" height="55" fill="#ffffff"/>
+<path d="M385,491 H660" stroke="#000000" stroke-width="2"/>
+<text x="522.5" y="471" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">BaseCommand</text>
+<text x="400" y="520" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ execute()</text>
+<rect x="385" y="650" width="275" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="386" y="651" width="273" height="55" fill="#ffffff"/>
+<path d="M385,706 H660" stroke="#000000" stroke-width="2"/>
+<text x="522.5" y="686" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">AddPlanetCommand</text>
+<text x="400" y="735" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ execute()</text>
+<rect x="70" y="860" width="590" height="171" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="71" y="861" width="588" height="55" fill="#ffffff"/>
+<path d="M70,916 H660" stroke="#000000" stroke-width="2"/>
+<text x="365.0" y="896" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">SceneManager</text>
+<text x="85" y="945" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ addPlanet(...)</text>
+<text x="85" y="976" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ advanceOrbits(dt)</text>
+<text x="85" y="1007" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ accept(visitor)</text>
+<rect x="70" y="1080" width="330" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="71" y="1081" width="328" height="55" fill="#ffffff"/>
+<path d="M70,1136 H400" stroke="#000000" stroke-width="2"/>
+<text x="235.0" y="1116" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">Scene</text>
+<text x="85" y="1165" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ addObject(obj)</text>
+<rect x="1000" y="220" width="300" height="140" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1001" y="221" width="298" height="55" fill="#ffffff"/>
+<path d="M1000,276 H1300" stroke="#000000" stroke-width="2"/>
+<text x="1150.0" y="256" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">BaseObject</text>
+<text x="1015" y="305" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ accept(visitor)</text>
+<text x="1015" y="336" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ clone()</text>
+<rect x="760" y="435" width="300" height="140" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="761" y="436" width="298" height="55" fill="#ffffff"/>
+<path d="M760,491 H1060" stroke="#000000" stroke-width="2"/>
+<text x="910.0" y="471" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">Composite</text>
+<text x="775" y="520" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ add(obj)</text>
+<text x="775" y="551" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ remove(id)</text>
+<rect x="1310" y="435" width="340" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1311" y="436" width="338" height="55" fill="#ffffff"/>
+<path d="M1310,491 H1650" stroke="#000000" stroke-width="2"/>
+<text x="1480.0" y="471" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">Primitive</text>
+<text x="1325" y="520" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ isComposite()</text>
+<rect x="1310" y="650" width="340" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1311" y="651" width="338" height="55" fill="#ffffff"/>
+<path d="M1310,706 H1650" stroke="#000000" stroke-width="2"/>
+<text x="1480.0" y="686" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">VisibleObject</text>
+<text x="1325" y="735" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ isVisible()</text>
+<rect x="1310" y="850" width="340" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1311" y="851" width="338" height="55" fill="#ffffff"/>
+<path d="M1310,906 H1650" stroke="#000000" stroke-width="2"/>
+<text x="1480.0" y="886" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">BaseModel</text>
+<text x="1325" y="935" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start"># m_impl: SphereImpl</text>
+<rect x="1310" y="1080" width="340" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1311" y="1081" width="338" height="55" fill="#ffffff"/>
+<path d="M1310,1136 H1650" stroke="#000000" stroke-width="2"/>
+<text x="1480.0" y="1116" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">CelestialBody</text>
+<text x="1325" y="1165" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ accept(visitor)</text>
+<rect x="760" y="850" width="440" height="140" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="761" y="851" width="438" height="55" fill="#ffffff"/>
+<path d="M760,906 H1200" stroke="#000000" stroke-width="2"/>
+<text x="980.0" y="886" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">SphereImpl</text>
+<text x="775" y="935" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ generateMesh()</text>
+<text x="775" y="966" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ advance(dt, focus)</text>
+<rect x="760" y="1080" width="440" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="761" y="1081" width="438" height="55" fill="#ffffff"/>
+<path d="M760,1136 H1200" stroke="#000000" stroke-width="2"/>
+<text x="980.0" y="1116" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">ParametricSphereImpl</text>
+<text x="775" y="1165" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ generateMesh()</text>
+<rect x="1760" y="220" width="560" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1761" y="221" width="558" height="55" fill="#ffffff"/>
+<path d="M1760,276 H2320" stroke="#000000" stroke-width="2"/>
+<text x="2040.0" y="256" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">DrawManager</text>
+<text x="1775" y="305" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ draw()</text>
+<rect x="2020" y="435" width="300" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="2021" y="436" width="298" height="55" fill="#ffffff"/>
+<path d="M2020,491 H2320" stroke="#000000" stroke-width="2"/>
+<text x="2170.0" y="471" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">BaseVisitor</text>
+<text x="2035" y="520" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ visit(sphere)</text>
+<rect x="1760" y="650" width="450" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1761" y="651" width="448" height="55" fill="#ffffff"/>
+<path d="M1760,706 H2210" stroke="#000000" stroke-width="2"/>
+<text x="1985.0" y="686" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">DrawVisitor</text>
+<text x="1775" y="735" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ visit(sphere)</text>
+<rect x="1760" y="850" width="560" height="140" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1761" y="851" width="558" height="55" fill="#ffffff"/>
+<path d="M1760,906 H2320" stroke="#000000" stroke-width="2"/>
+<text x="2040.0" y="886" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="italic" text-anchor="middle">BaseRenderStrategy</text>
+<text x="1775" y="935" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ renderSphere(...)</text>
+<text x="1775" y="966" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ flushScene(painter)</text>
+<rect x="1760" y="1080" width="560" height="109" fill="white" stroke="#000000" stroke-width="2"/>
+<rect x="1761" y="1081" width="558" height="55" fill="#ffffff"/>
+<path d="M1760,1136 H2320" stroke="#000000" stroke-width="2"/>
+<text x="2040.0" y="1116" font-family="Liberation Serif,Times New Roman,serif" font-size="25" fill="#000000" font-weight="bold" font-style="normal" text-anchor="middle">DefaultRenderStrategy</text>
+<text x="1775" y="1165" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">+ renderSphere(...)</text>
+<path d="M207,360 L207,435" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M200.0,420.0 L207,435 L214.0,420.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M345,490 L385,490" fill="none" stroke="#000000" stroke-width="2.5" stroke-dasharray="9 7"/>
+<path d="M370.0,497.0 L385,490 L370.0,483.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M522,650 L522,544" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="522,544 532.0,563.0 512.0,563.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M522,759 L522,860" fill="none" stroke="#000000" stroke-width="2.5" stroke-dasharray="9 7"/>
+<path d="M515.0,845.0 L522,860 L529.0,845.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<text x="530" y="812" font-family="Liberation Serif,Times New Roman,serif" font-size="21" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">использует</text>
+<path d="M235,1031 L235,1080" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M228.0,1065.0 L235,1080 L242.0,1065.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M400,1134 L705,1134 L705,203 L970,203 L970,270 L1000,270" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M985.0,277.0 L1000,270 L985.0,263.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="400,1134 412.0,1141.0 424.0,1134.0 412.0,1127.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<text x="420" y="1120" font-family="Liberation Serif,Times New Roman,serif" font-size="21" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">0..*</text>
+<path d="M910,435 L910,397 L1080,397 L1080,360" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="1080,360 1090.0,379.0 1070.0,379.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1480,435 L1480,397 L1230,397 L1230,360" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="1230,360 1240.0,379.0 1220.0,379.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M760,490 L740,490 L740,207 L1150,207 L1150,220" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M1143.0,205.0 L1150,220 L1157.0,205.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="760,490 748.0,483.0 736.0,490.0 748.0,497.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<text x="760" y="235" font-family="Liberation Serif,Times New Roman,serif" font-size="21" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">0..*</text>
+<path d="M1480,650 L1480,544" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="1480,544 1490.0,563.0 1470.0,563.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1480,850 L1480,759" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="1480,759 1490.0,778.0 1470.0,778.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1480,1080 L1480,959" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="1480,959 1490.0,978.0 1470.0,978.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1310,910 L1200,910" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M1215.0,903.0 L1200,910 L1215.0,917.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="1310,910 1298.0,903.0 1286.0,910.0 1298.0,917.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<text x="1245" y="896" font-family="Liberation Serif,Times New Roman,serif" font-size="21" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">1</text>
+<path d="M980,1080 L980,990" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="980,990 990.0,1009.0 970.0,1009.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1760,280 L1710,280 L1710,705 L1760,705" fill="none" stroke="#000000" stroke-width="2.5" stroke-dasharray="9 7"/>
+<path d="M1745.0,712.0 L1760,705 L1745.0,698.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<text x="1740" y="610" font-family="Liberation Serif,Times New Roman,serif" font-size="21" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">создаёт¹</text>
+<path d="M2110,650 L2110,544" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="2110,544 2120.0,563.0 2100.0,563.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1985,759 L1985,850" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M1978.0,835.0 L1985,850 L1992.0,835.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M2040,1080 L2040,990" fill="none" stroke="#000000" stroke-width="2.5"/>
+<polygon points="2040,990 2050.0,1009.0 2030.0,1009.0" fill="white" stroke="#000000" stroke-width="2.5"/>
+<path d="M1820,759 L1820,805 L1494,805 Q1480,779 1466,805 L1100,805 L1100,850" fill="none" stroke="#000000" stroke-width="2.5" stroke-dasharray="9 7"/>
+<path d="M1093.0,835.0 L1100,850 L1107.0,835.0" fill="none" stroke="#000000" stroke-width="2.5"/>
+<text x="1120" y="790" font-family="Liberation Serif,Times New Roman,serif" font-size="21" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">visit()</text>
+<text x="65" y="1247" font-family="Liberation Serif,Times New Roman,serif" font-size="24" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">△  наследование     ◇→  агрегация     →  ассоциация     пунктир — зависимость     курсив: абстрактный класс</text>
+<text x="65" y="1291" font-family="Liberation Serif,Times New Roman,serif" font-size="23" fill="#000000" font-weight="normal" font-style="normal" text-anchor="start">Показаны ключевые методы; камеры, свет, остальные команды и стратегии опущены.  ¹ Через DrawVisitorCreator.</text>
+</svg>
